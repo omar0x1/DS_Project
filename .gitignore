@@ -1,0 +1,17 @@
+# Compiled Java files
+out/
+*.class
+
+# Runtime generated data files
+data/
+
+# Local study guides (kept locally, not pushed)
+PROJECT_GUIDE.md
+PROJECT_GUIDE.pdf
+
+# IDE / OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
