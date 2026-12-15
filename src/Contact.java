@@ -1,56 +1,31 @@
-/**
- * Represents a saved contact for a user, storing their ID, alias, and message count.
- */
+package Saraha;
+
 public class Contact {
-    private String contactUserID;
+
     private String alias;
-    private int messageCount;
+    private String contactuserid;
+    private int messagecount;
 
-    public Contact(String contactUserID, String alias, int messageCount) {
-        this.contactUserID = contactUserID;
+
+    public Contact() { }
+
+    public Contact(String alias, String contactuserid, int messagecount)
+   {
         this.alias = alias;
-        this.messageCount = messageCount;
+        this.contactuserid = contactuserid;
+        this.messagecount = messagecount;
+    
     }
 
-    public String getContactUserID() {
-        return contactUserID;
+    public void messagecount()
+    {
+        messagecount++;
     }
 
-    public String getAlias() {
-        return alias;
+
+    public String getcontactdetails() 
+    {
+        return "Alias: " + alias + "\nContact User ID: " + contactuserid + "\nMessage Count: " + messagecount;
     }
 
-    public void setAlias(String alias) {
-        this.alias = alias;
-    }
-
-    public int getMessageCount() {
-        return messageCount;
-    }
-
-    public void setMessageCount(int messageCount) {
-        this.messageCount = messageCount;
-    }
-
-    public void incrementMessageCount() {
-        this.messageCount++;
-    }
-
-    public void decrementMessageCount() {
-        if (this.messageCount > 0) {
-            this.messageCount--;
-        }
-    }
-
-    /**
-     * Returns formatted contact details for display.
-     */
-    public String getContactDetails() {
-        return "Contact ID: " + contactUserID + " | Alias: " + alias + " | Messages: " + messageCount;
-    }
-
-    @Override
-    public String toString() {
-        return getContactDetails();
-    }
 }

@@ -1,69 +1,30 @@
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+package Saraha;
 
-/**
- * Represents a single anonymous message between two users.
- */
 public class Message {
-    private String messageID;
-    private String senderID;
-    private String receiverID;
-    private String content;
-    private LocalDateTime timestamp;
 
-    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            private String messageid;
+            private String senderid;
+            private String receiverid;
+            private String content;
+            private String timestamp;
 
-    public Message(String messageID, String senderID, String receiverID, String content) {
-        this.messageID = messageID;
-        this.senderID = senderID;
-        this.receiverID = receiverID;
-        this.content = content;
-        this.timestamp = LocalDateTime.now();
-    }
+            public Message() { }
 
-    // Constructor used when loading saved messages from file
-    public Message(String messageID, String senderID, String receiverID, String content, LocalDateTime timestamp) {
-        this.messageID = messageID;
-        this.senderID = senderID;
-        this.receiverID = receiverID;
-        this.content = content;
-        this.timestamp = timestamp;
-    }
 
-    public String getMessageID() {
-        return messageID;
-    }
+            public Message(String messageid, String senderid, String receiverid, String content, String timestamp)
+           {
+                this.messageid = messageid;
+                this.senderid = senderid;
+                this.receiverid = receiverid;
+                this.content = content;
+                this.timestamp = timestamp;
+            }
 
-    public String getSenderID() {
-        return senderID;
-    }
 
-    public String getReceiverID() {
-        return receiverID;
-    }
+            public String getmessageinf() 
+            {
+                return "Message ID: " + messageid + "\nSender ID: " + senderid + "\nReceiver ID: " + receiverid + "\nContent: " + content + "\nTimestamp: " + timestamp;
+            }
 
-    public String getContent() {
-        return content;
-    }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
-    public String getFormattedTimestamp() {
-        return timestamp.format(FORMATTER);
-    }
-
-    /**
-     * Returns formatted message details for display.
-     */
-    public String getMessageInfo() {
-        return "[" + messageID + "] From: " + senderID + " -> To: " + receiverID
-                + " | \"" + content + "\" (" + getFormattedTimestamp() + ")";
-    }
-
-    @Override
-    public String toString() {
-        return getMessageInfo();
-    }
 }
