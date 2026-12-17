@@ -1,5 +1,5 @@
-import java.util.ArrayList;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.Stack;
@@ -13,26 +13,20 @@ public class User {
     private List<Contact> contacts;
     private List<Message> inbox;
     private List<Message> sentMessages;
-
     private Deque<Message> favorites;
     private Stack<Message> undoStack;
 
-    // Constructor
     public User(String userID, String username, String password) {
-
         this.userID = userID;
         this.username = username;
         this.password = password;
-
-        contacts = new ArrayList<>();
-        inbox = new ArrayList<>();
-        sentMessages = new ArrayList<>();
-
-        favorites = new ArrayDeque<>();
-        undoStack = new Stack<>();
+        contacts = new ArrayList<Contact>();
+        inbox = new ArrayList<Message>();
+        sentMessages = new ArrayList<Message>();
+        favorites = new ArrayDeque<Message>();
+        undoStack = new Stack<Message>();
     }
 
-    // Getters
     public String getUserID() {
         return userID;
     }
@@ -65,253 +59,174 @@ public class User {
         return undoStack;
     }
 
-    // Check if a user sent a message to me
     public boolean hasReceivedMessageFrom(String senderID) {
-
-        for (Message m : inbox) {
-
+        for (int i = 0; i < inbox.size(); i++) {
+            Message m = inbox.get(i);
             if (m.getSenderID().equals(senderID)) {
                 return true;
             }
         }
-
         return false;
     }
 
-    // Count messages between two users
     public int countMessagesWith(String otherUserID) {
-
         int count = 0;
-
-        for (Message m : inbox) {
-
-            if (m.getSenderID().equals(otherUserID)) {
+        for (int i = 0; i < inbox.size(); i++) {
+            if (inbox.get(i).getSenderID().equals(otherUserID)) {
                 count++;
             }
         }
-
-        for (Message m : sentMessages) {
-
-            if (m.getReceiverID().equals(otherUserID)) {
+        for (int i = 0; i < sentMessages.size(); i++) {
+            if (sentMessages.get(i).getReceiverID().equals(otherUserID)) {
                 count++;
             }
         }
-
         return count;
     }
 
-    // Add contact
     public boolean addContact(String contactUserID) {
-
         return addContact(contactUserID, "User-" + contactUserID);
     }
 
     public boolean addContact(String contactUserID, String alias) {
-
         if (contactUserID.equals(userID)) {
             System.out.println("You cannot add yourself.");
             return false;
         }
-
         if (searchContact(contactUserID) != null) {
             System.out.println("Contact already exists.");
             return false;
         }
-
         if (!hasReceivedMessageFrom(contactUserID)) {
-            System.out.println("This user has not sent you a message.");
+            System.out.println("You can only add a user if they sent you a message.");
             return false;
         }
-
         int count = countMessagesWith(contactUserID);
-
         Contact c = new Contact(contactUserID, alias, count);
-
         contacts.add(c);
-
         return true;
     }
 
-    // Remove contact
     public boolean removeContact(String contactUserID) {
-
         for (int i = 0; i < contacts.size(); i++) {
-
             if (contacts.get(i).getContactUserID().equals(contactUserID)) {
-
                 contacts.remove(i);
                 return true;
             }
         }
-
         return false;
     }
 
-    // Search for a contact
     public Contact searchContact(String contactUserID) {
-
-        for (Contact c : contacts) {
-
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact c = contacts.get(i);
             if (c.getContactUserID().equals(contactUserID)) {
                 return c;
             }
         }
-
         return null;
     }
 
-    // Show contacts sorted by message count
+    // sort contacts from highest message count to lowest using bubble sort
     public List<Contact> viewContactsSorted() {
-
-        List<Contact> sorted = new ArrayList<>(contacts);
-
-        // Bubble Sort
+        List<Contact> sorted = new ArrayList<Contact>(contacts);
         for (int i = 0; i < sorted.size(); i++) {
-
             for (int j = 0; j < sorted.size() - 1 - i; j++) {
-
-                if (sorted.get(j).getMessageCount()
-                        < sorted.get(j + 1).getMessageCount()) {
-
+                if (sorted.get(j).getMessageCount() < sorted.get(j + 1).getMessageCount()) {
                     Contact temp = sorted.get(j);
-
                     sorted.set(j, sorted.get(j + 1));
-
                     sorted.set(j + 1, temp);
                 }
             }
         }
-
         return sorted;
     }
 
-    // Add sent message
     public void addSentMessage(Message message) {
-
         sentMessages.add(message);
-
-        // Save message for undo
         undoStack.push(message);
-
         Contact c = searchContact(message.getReceiverID());
-
         if (c != null) {
             c.incrementMessageCount();
         }
     }
 
-    // Add received message
     public void addReceivedMessage(Message message) {
-
         inbox.add(message);
-
         Contact c = searchContact(message.getSenderID());
-
         if (c != null) {
             c.incrementMessageCount();
         }
     }
 
-    // Undo last sent message
     public Message undoLastMessage() {
-
         if (undoStack.isEmpty()) {
             return null;
         }
-
-        Message lastMessage = undoStack.pop();
-
-        sentMessages.remove(lastMessage);
-
-        Contact c = searchContact(lastMessage.getReceiverID());
-
+        Message last = undoStack.pop();
+        sentMessages.remove(last);
+        Contact c = searchContact(last.getReceiverID());
         if (c != null) {
             c.decrementMessageCount();
         }
-
-        return lastMessage;
+        return last;
     }
 
-    // Show sent messages from newest to oldest
+    // return sent messages from latest to oldest
     public List<Message> viewSentMessages() {
-
-        List<Message> result = new ArrayList<>();
-
+        List<Message> result = new ArrayList<Message>();
         for (int i = sentMessages.size() - 1; i >= 0; i--) {
-
             result.add(sentMessages.get(i));
         }
-
         return result;
     }
 
-    // Show received messages from a specific user
     public List<Message> viewReceivedMessages(String contactUserID) {
-
-        List<Message> result = new ArrayList<>();
-
-        for (Message m : inbox) {
-
+        List<Message> result = new ArrayList<Message>();
+        for (int i = 0; i < inbox.size(); i++) {
+            Message m = inbox.get(i);
             if (m.getSenderID().equals(contactUserID)) {
                 result.add(m);
             }
         }
-
         return result;
     }
 
-    // Find message by ID
     public Message findMessageByID(String messageID) {
-
-        for (Message m : inbox) {
-
-            if (m.getMessageID().equals(messageID)) {
-                return m;
+        for (int i = 0; i < inbox.size(); i++) {
+            if (inbox.get(i).getMessageID().equals(messageID)) {
+                return inbox.get(i);
             }
         }
-
-        for (Message m : sentMessages) {
-
-            if (m.getMessageID().equals(messageID)) {
-                return m;
+        for (int i = 0; i < sentMessages.size(); i++) {
+            if (sentMessages.get(i).getMessageID().equals(messageID)) {
+                return sentMessages.get(i);
             }
         }
-
         return null;
     }
 
-    // Add message to favorites
     public boolean addFavorite(String messageID) {
-
         Message m = findMessageByID(messageID);
-
         if (m == null) {
             System.out.println("Message not found.");
             return false;
         }
-
         for (Message fav : favorites) {
-
             if (fav.getMessageID().equals(messageID)) {
                 System.out.println("Message already in favorites.");
                 return false;
             }
         }
-
         favorites.addLast(m);
-
         return true;
     }
 
-    // Remove oldest favorite message
     public Message removeOldestFavorite() {
-
         return favorites.pollFirst();
     }
 
-    // Show all favorite messages
     public List<Message> viewFavorites() {
-
-        return new ArrayList<>(favorites);
+        return new ArrayList<Message>(favorites);
     }
 }

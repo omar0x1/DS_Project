@@ -1,30 +1,50 @@
-package Saraha;
+import java.time.LocalDateTime;
 
 public class Message {
 
-            private String messageid;
-            private String senderid;
-            private String receiverid;
-            private String content;
-            private String timestamp;
+    private String messageID;
+    private String senderID;
+    private String receiverID;
+    private String content;
+    private String timestamp;
 
-            public Message() { }
+    public Message(String messageID, String senderID, String receiverID, String content) {
+        this.messageID = messageID;
+        this.senderID = senderID;
+        this.receiverID = receiverID;
+        this.content = content;
+        this.timestamp = LocalDateTime.now().toString().substring(0, 19).replace("T", " ");
+    }
 
+    public Message(String messageID, String senderID, String receiverID, String content, String timestamp) {
+        this.messageID = messageID;
+        this.senderID = senderID;
+        this.receiverID = receiverID;
+        this.content = content;
+        this.timestamp = timestamp;
+    }
 
-            public Message(String messageid, String senderid, String receiverid, String content, String timestamp)
-           {
-                this.messageid = messageid;
-                this.senderid = senderid;
-                this.receiverid = receiverid;
-                this.content = content;
-                this.timestamp = timestamp;
-            }
+    public String getMessageID() {
+        return messageID;
+    }
 
+    public String getSenderID() {
+        return senderID;
+    }
 
-            public String getmessageinf() 
-            {
-                return "Message ID: " + messageid + "\nSender ID: " + senderid + "\nReceiver ID: " + receiverid + "\nContent: " + content + "\nTimestamp: " + timestamp;
-            }
+    public String getReceiverID() {
+        return receiverID;
+    }
 
+    public String getContent() {
+        return content;
+    }
 
+    public String getTimestamp() {
+        return timestamp;
+    }
+
+    public String getMessageInfo() {
+        return "[" + messageID + "] From: " + senderID + " To: " + receiverID + " | " + content + " (" + timestamp + ")";
+    }
 }

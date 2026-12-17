@@ -1,31 +1,46 @@
-package Saraha;
-
 public class Contact {
 
+    private String contactUserID;
     private String alias;
-    private String contactuserid;
-    private int messagecount;
+    private int messageCount;
 
-
-    public Contact() { }
-
-    public Contact(String alias, String contactuserid, int messagecount)
-   {
+    public Contact(String contactUserID, String alias, int messageCount) {
+        this.contactUserID = contactUserID;
         this.alias = alias;
-        this.contactuserid = contactuserid;
-        this.messagecount = messagecount;
-    
+        this.messageCount = messageCount;
     }
 
-    public void messagecount()
-    {
-        messagecount++;
+    public String getContactUserID() {
+        return contactUserID;
     }
 
-
-    public String getcontactdetails() 
-    {
-        return "Alias: " + alias + "\nContact User ID: " + contactuserid + "\nMessage Count: " + messagecount;
+    public String getAlias() {
+        return alias;
     }
 
+    public void setAlias(String alias) {
+        this.alias = alias;
+    }
+
+    public int getMessageCount() {
+        return messageCount;
+    }
+
+    public void setMessageCount(int messageCount) {
+        this.messageCount = messageCount;
+    }
+
+    public void incrementMessageCount() {
+        messageCount++;
+    }
+
+    public void decrementMessageCount() {
+        if (messageCount > 0) {
+            messageCount--;
+        }
+    }
+
+    public String getContactDetails() {
+        return "ID: " + contactUserID + " | Alias: " + alias + " | Messages: " + messageCount;
+    }
 }
